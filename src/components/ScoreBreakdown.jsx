@@ -1,13 +1,13 @@
 import React from "react";
-import ScoreRow from "./ScoreRow";
+import ScoreRow from "./ScoreRow"
 
-const ScoreBreakdown = () => {
+const ScoreBreakedown = () => {
   return (
     <div>
-      <ScoreRow />
-      <ScoreRow />
+        <ScoreRow/>
+        <ScoreRow/>
     </div>
-  );
-};
+  )
+}
 
-export default ScoreBreakdown;
+export default ScoreBreakedown

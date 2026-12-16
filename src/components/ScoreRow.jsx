@@ -1,7 +1,8 @@
 import React from "react";
-
 const ScoreRow = () => {
-  return <div>ScoreRow</div>;
-};
+  return (
+    <div>ScoreRow</div>
+  )
+}
 
-export default ScoreRow;
+export default ScoreRow
