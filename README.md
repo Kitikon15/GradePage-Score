@@ -341,20 +341,6 @@ $$\text{GPA} = \frac{\sum (\text{gradePoint}_i \times \text{credits}_i)}{\sum \t
 | `npm run build` | Build โปรเจกต์สำหรับใช้งานจริง (ไฟล์ผลลัพธ์อยู่ในโฟลเดอร์ `dist/`) |
 | `npm run preview` | จำลองเซิร์ฟเวอร์เพื่อดูผลลัพธ์ของไฟล์ที่ Build แล้วใน `dist/` |
 
-### คำสั่ง Git ที่ใช้สำหรับอัปโหลดขึ้น GitHub
-
-| คำสั่ง | คำอธิบาย |
-| --- | --- |
-| `git status` | ตรวจสอบไฟล์ที่แก้ไขหรือเพิ่มใหม่ |
-| `git branch -a` | ดูรายการ branch ทั้งหมด |
-| `git remote -v` | ตรวจสอบ URL ของ repository ปลายทาง |
-| `git diff --stat` | ดูสรุปจำนวนบรรทัดที่เปลี่ยนแปลงแต่ละไฟล์ |
-| `git add -A` | เพิ่มไฟล์ทั้งหมดที่เปลี่ยนแปลงเข้าสู่ Staging area |
-| `git commit -m "ข้อความ commit"` | บันทึกประวัติการเปลี่ยนแปลงลง Git ในเครื่อง |
-| `git push origin main` | อัปโหลด commit ขึ้น GitHub branch `main` |
-| `git log -n 10 --oneline` | ดูประวัติ commit ล่าสุด 10 รายการแบบย่อ |
-
----
 
 ## 8. แนวทางการทดสอบหน้าจอ Responsive
 
