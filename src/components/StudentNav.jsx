@@ -1,33 +1,67 @@
-import React from "react";
-import { LogOut, ChartNoAxesCombined, User, Grab } from "lucide-react";
+import { ChartNoAxesCombined, GraduationCap, LogOut, User } from "lucide-react";
 
-const StudentNav = ({ page = "grade" }) => {
-  const link = [
-    ["grade", "คะแนนและเกรด"],
-    ["profile", "ประวัตินักศึกษา"],
-  ];
+const NAV_ITEMS = [
+  { id: "grades", label: "คะแนนและเกรด", Icon: ChartNoAxesCombined },
+  { id: "profile", label: "ประวัตินักศึกษา", Icon: User },
+];
+
+const StudentNav = ({ page = "grades", onNavigate, onLogout }) => {
   return (
-    <nav
-      aria-label="เมนูนักศึกษา"
-      className="mb-4 flex flex-wrap items-center justify-center gap-2 md:flex-nowrap"
-    >
-      <span className="text-lg font-bold text-teal-900">NPRU Student</span>
-      <div className="order-last grid w-full grid-cols-2 gap-1 rounded-1xl bg-slate-200 p-1 md:order-none md:w-auto">
-        {link.map(([id, text]) => (
-          <a
-            key={id}
-            href={"#" + id}
-            aria-current={page === id ? "page" : undefined}
-            className="grid min-h-11 place-items-center rounded-lg px-1 text-center text-sm font-bold text-slate-600 aria-[current=page]:bg-white aria-[current=page]:text-teal-900 aria-[current=page]:shadow-sm md:px-6"
-          >
-            {text}
-          </a>
-        ))}
+    <nav aria-label="เมนูนักศึกษา" className="mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 md:flex-nowrap md:gap-4">
+        <a
+          href="#grades"
+          onClick={(event) => {
+            if (onNavigate) {
+              event.preventDefault();
+              onNavigate("grades");
+            }
+          }}
+          className="inline-flex items-center gap-2 text-base font-bold text-slate-900"
+        >
+          <GraduationCap className="h-5 w-5 text-slate-800" />
+          <span>NPRU Student</span>
+        </a>
+
+        <div className="order-last w-full border-t border-slate-200 pt-3 md:order-none md:w-auto md:flex-1 md:max-w-sm md:border-t-0 md:pt-0">
+          <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-slate-300 bg-white">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.Icon;
+              const isActive = page === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={(event) => {
+                    if (onNavigate) {
+                      event.preventDefault();
+                      onNavigate(item.id);
+                    }
+                  }}
+                  className={`flex min-h-10 items-center justify-center gap-1.5 px-3 text-center text-xs font-semibold transition-colors sm:text-sm ${
+                    isActive
+                      ? "bg-slate-800 text-white"
+                      : "bg-white text-slate-700 hover:bg-slate-50"
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{item.label}</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={onLogout}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 sm:text-sm"
+        >
+          <LogOut className="h-4 w-4 text-slate-600" />
+          <span>ออกจากระบบ</span>
+        </button>
       </div>
-      <button className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-teal-900 hover:bg-teal-50">
-        <LogOut />
-        ออกจากระบบ
-      </button>
     </nav>
   );
 };
